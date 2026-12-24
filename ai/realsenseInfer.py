@@ -1,3 +1,4 @@
+import os
 import pyrealsense2 as rs
 import numpy as np
 import cv2
@@ -6,7 +7,7 @@ import math
 import roboflow
 
 # Initialize the Roboflow client
-rf = roboflow.Roboflow(api_key="Glf7m6FSWucqx20RPu76")
+rf = roboflow.Roboflow(api_key=os.environ["ROBOFLOW_API_KEY"])
 
 # Get the project and model from the Roboflow workspace
 project = rf.workspace().project("clubs-heads")

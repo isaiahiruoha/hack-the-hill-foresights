@@ -1,3 +1,4 @@
+import os
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 import pyrealsense2 as rs
@@ -21,7 +22,7 @@ app.add_middleware(
 )
 
 # Initialize the Roboflow client
-rf = roboflow.Roboflow(api_key="Glf7m6FSWucqx20RPu76")
+rf = roboflow.Roboflow(api_key=os.environ["ROBOFLOW_API_KEY"])
 project = rf.workspace().project("clubs-heads")
 local_inference_server_address = "http://localhost:9001/"
 version_number = 1
